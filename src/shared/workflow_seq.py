@@ -1,7 +1,5 @@
 # Todo:
-# -> assemble strict fixed linear StateGraph matching Figure 3.2 of the thesis proposal
 # -> chain START -> analyzer -> sql_agent -> doc_agent -> critic_synthesizer -> END
-# -> keep zero conditional branches and zero backward edges between nodes
 
 from langgraph.graph import END, START, StateGraph
 
@@ -13,13 +11,7 @@ from src.services.state import AgentState
 
 
 # --- Graph Builder ------------------------------------------------------------
-
-# Purpose : Build and compile the fixed linear sequential Agentic RAG workflow
-# Input   : none
-# Output  : compiled LangGraph runnable
-# Why/Note: Every turn traverses one straight line; unneeded stages pass through as no-op
 def build_sequential_workflow():
-    """Compile the fixed one-way LangGraph StateGraph for ASMI Sequential."""
     graph = StateGraph(AgentState)
 
     graph.add_node("analyzer", analyzer_node)
